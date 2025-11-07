@@ -1,0 +1,106 @@
+@import './SharedStyles.css';
+
+.features-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.features-detail {
+  padding: 4rem 0;
+  background: var(--color-bg);
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.feature-detail-card {
+  background: linear-gradient(135deg, #1a1a24 0%, #1e1a2e 100%);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--color-border);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-detail-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--color-primary);
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4), 0 0 0 1px rgba(168, 85, 247, 0.3);
+}
+
+.feature-detail-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.feature-detail-card:hover::after {
+  opacity: 1;
+}
+
+.feature-icon-large {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 4px 16px rgba(168, 85, 247, 0.4));
+}
+
+.feature-detail-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.feature-detail-card > p {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.feature-detail-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-detail-card ul li {
+  padding: 0.75rem 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.feature-detail-card ul li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .feature-detail-card {
+    padding: 2rem;
+  }
+  
+  .feature-detail-card h2 {
+    font-size: 1.5rem;
+  }
+}
+

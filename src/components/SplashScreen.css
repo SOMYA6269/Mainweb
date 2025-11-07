@@ -1,0 +1,192 @@
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a24 50%, #0f0a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.splash-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.splash-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.splash-logo-container {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-logo-img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 50%;
+  animation: logoPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 16px rgba(168, 85, 247, 0.4));
+  transition: transform 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.splash-brand-text {
+  margin-bottom: 1.5rem;
+}
+
+.splash-brand-text h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #9333ea 0%, #a855f7 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  animation: textGlow 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 10px rgba(168, 85, 247, 0.5));
+}
+
+.splash-brand-text p {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.splash-tagline {
+  margin-bottom: 3rem;
+}
+
+.splash-tagline p {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+.splash-loader {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #9333ea, #a855f7, #c084fc);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  animation: loaderProgress 2s ease-in-out infinite;
+}
+
+@keyframes loaderProgress {
+  0% {
+    width: 0%;
+    background-position: 0% 50%;
+  }
+  50% {
+    width: 70%;
+    background-position: 100% 50%;
+  }
+  100% {
+    width: 100%;
+    background-position: 0% 50%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .splash-logo-img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .splash-brand-text h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .splash-brand-text p {
+    font-size: 1rem;
+  }
+
+  .splash-tagline p {
+    font-size: 0.95rem;
+  }
+
+  .splash-loader {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .splash-logo-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .splash-brand-text h1 {
+    font-size: 1.75rem;
+    letter-spacing: 1px;
+  }
+
+  .splash-brand-text p {
+    font-size: 0.9rem;
+  }
+
+  .splash-tagline p {
+    font-size: 0.85rem;
+  }
+}
+

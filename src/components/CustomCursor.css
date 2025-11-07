@@ -1,0 +1,44 @@
+.custom-cursor {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  mix-blend-mode: difference;
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.custom-cursor.hovered {
+  width: 60px;
+  height: 60px;
+  border-color: var(--color-primary);
+  opacity: 0.8;
+  background: rgba(125, 0, 255, 0.1);
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  will-change: transform;
+}
+
+.custom-cursor-dot.hovered {
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+}
+
+/* Cursor component removed - no cursor hiding needed */
+
